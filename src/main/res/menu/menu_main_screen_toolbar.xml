@@ -36,6 +36,6 @@
         android:id="@+id/export_import"
         android:orderInCategory="5"
         android:title="@string/menu_export_export_import"
-        android:visible="false"
+        android:visible="true"
         app:showAsAction="never" />
 </menu>
