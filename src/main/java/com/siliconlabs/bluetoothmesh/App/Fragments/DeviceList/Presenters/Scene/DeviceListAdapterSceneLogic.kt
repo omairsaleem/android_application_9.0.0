@@ -32,7 +32,7 @@ class DeviceListAdapterSceneLogic(
         sceneServer?.let { model ->
             SceneClient.getRegister(
                 model.element.address,
-                model.boundAppKeys.first(),
+                meshNode.node.boundAppKeys.first(),
             ).onFailure {
                 listener.showToast(Message.info(it))
                 return
@@ -70,7 +70,7 @@ class DeviceListAdapterSceneLogic(
         sceneServer?.let { model ->
             SceneClient.store(
                 model.element.address,
-                model.boundAppKeys.first(),
+                meshNode.node.boundAppKeys.first(),
                 true,
                 sceneNumber,
             ).onFailure {
@@ -98,7 +98,7 @@ class DeviceListAdapterSceneLogic(
         sceneServer?.let { model ->
             SceneClient.recall(
                 model.element.address,
-                model.boundAppKeys.first(),
+                meshNode.node.boundAppKeys.first(),
                 true,
                 sceneNumber,
                 ++transactionId,
@@ -127,7 +127,7 @@ class DeviceListAdapterSceneLogic(
         sceneServer?.let { model ->
             SceneClient.delete(
                 model.element.address,
-                model.boundAppKeys.first(),
+                meshNode.node.boundAppKeys.first(),
                 true,
                 sceneNumber,
             ).onFailure {

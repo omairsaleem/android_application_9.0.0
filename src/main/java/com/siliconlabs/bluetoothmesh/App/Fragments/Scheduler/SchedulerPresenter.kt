@@ -36,7 +36,7 @@ class SchedulerPresenter @Inject constructor(
         schedulerServer?.let { model ->
             SchedulerClient.get(
                 model.element.address,
-                model.boundAppKeys.first(),
+                meshNode.node.boundAppKeys.first(),
             ).onFailure {
                 listener?.showToast(it)
                 return
@@ -69,7 +69,7 @@ class SchedulerPresenter @Inject constructor(
         schedulerServer?.let { model ->
             SchedulerClient.getAction(
                 model.element.address,
-                model.boundAppKeys.first(),
+                meshNode.node.boundAppKeys.first(),
                 index,
             ).onFailure {
                 listener?.showToast(it)
@@ -101,7 +101,7 @@ class SchedulerPresenter @Inject constructor(
         schedulerServer?.let { model ->
             SchedulerClient.setAction(
                 model.element.address,
-                model.boundAppKeys.first(),
+                meshNode.node.boundAppKeys.first(),
                 true,
                 schedulerParams.index,
                 schedulerParams.year,

@@ -31,7 +31,7 @@ class TimeControlPresenter @Inject constructor(
         timeServer?.let { model ->
             TimeClient.getTimeRole(
                 model.element.address,
-                model.boundAppKeys.first(),
+                meshNode.node.boundAppKeys.first(),
             ).onFailure {
                 view?.showToast(it)
                 return
@@ -55,7 +55,7 @@ class TimeControlPresenter @Inject constructor(
         timeServer?.let { model ->
             TimeClient.setTimeRole(
                 model.element.address,
-                model.boundAppKeys.first(),
+                meshNode.node.boundAppKeys.first(),
                 role,
             ).onFailure {
                 view?.showToast(it)
@@ -80,7 +80,7 @@ class TimeControlPresenter @Inject constructor(
         timeServer?.let { model ->
             TimeClient.getTime(
                 model.element.address,
-                model.boundAppKeys.first(),
+                meshNode.node.boundAppKeys.first(),
             ).onFailure {
                 view?.showToast(it)
                 return
@@ -134,7 +134,7 @@ class TimeControlPresenter @Inject constructor(
             timeServer?.let { model ->
                 TimeClient.setTime(
                     model.element.address,
-                    model.boundAppKeys.first(),
+                    meshNode.node.boundAppKeys.first(),
                     taiSeconds,
                     subsecond,
                     uncertainty,

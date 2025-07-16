@@ -15,6 +15,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.siliconlabs.bluetoothmesh.App.Logic.ExportImport.JsonExporter
+import com.siliconlabs.bluetoothmesh.App.Utils.Logs
 import com.siliconlabs.bluetoothmesh.databinding.ExportLayoutFragmentBinding
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -45,6 +46,7 @@ class ExportFragment : Fragment() {
     private fun generateAndExportJson() {
         val myJson = JsonExporter()
         val dataJson = myJson.exportJson()
+        Logs.currentSequenceNumber = Logs.getSequenceNumber()
         saveJsonToDownloadFolder(dataJson)
     }
 

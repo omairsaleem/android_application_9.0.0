@@ -50,7 +50,7 @@ class DeviceListAdapterLogic(
                 val genericOnOffServer = meshNode.findSigModel(ModelIdentifier.GenericOnOffServer)
                 genericOnOffServer?.let { model ->
                     GenericClient.setOnOff(
-                        model.boundAppKeys.first(),
+                        meshNode.node.boundAppKeys.first(),
                         model.element.address,
                         newOnOffState,
                         1,
@@ -69,7 +69,7 @@ class DeviceListAdapterLogic(
                 val genericLevelServer = meshNode.findSigModel(ModelIdentifier.GenericLevelServer)
                 genericLevelServer?.let { model ->
                     GenericClient.setLevel(
-                        model.boundAppKeys.first(),
+                        meshNode.node.boundAppKeys.first(),
                         model.element.address,
                         ControlConverters.getLevel(newLevelPercentage),
                         1,
@@ -87,7 +87,7 @@ class DeviceListAdapterLogic(
                     meshNode.findSigModel(ModelIdentifier.LightLightnessServer)
                 lightLightnessServer?.let { model ->
                     GenericClient.setLightnessActual(
-                        model.boundAppKeys.first(),
+                        meshNode.node.boundAppKeys.first(),
                         model.element.address,
                         ControlConverters.getLightness(newLightnessPercentage),
                         1,
@@ -104,7 +104,7 @@ class DeviceListAdapterLogic(
                 val lightCTLServer = meshNode.findSigModel(ModelIdentifier.LightCTLServer)
                 lightCTLServer?.let { model ->
                     GenericClient.setCtl(
-                        model.boundAppKeys.first(),
+                        meshNode.node.boundAppKeys.first(),
                         model.element.address,
                         ControlConverters.getLightness(newLightnessPercentage),
                         meshNode.temperature,
@@ -135,7 +135,7 @@ class DeviceListAdapterLogic(
                     GenericClient.getState(
                         ModelIdentifier.GenericOnOffClient,
                         StateType.OnOff,
-                        model.boundAppKeys.first(),
+                        meshNode.node.boundAppKeys.first(),
                         model.element.address,
                         false,
                     ).onFailure {
@@ -163,7 +163,7 @@ class DeviceListAdapterLogic(
                     GenericClient.getState(
                         ModelIdentifier.GenericLevelClient,
                         StateType.Level,
-                        model.boundAppKeys.first(),
+                        meshNode.node.boundAppKeys.first(),
                         model.element.address,
                         false,
                     ).onFailure {
@@ -193,7 +193,7 @@ class DeviceListAdapterLogic(
                     GenericClient.getState(
                         ModelIdentifier.LightLightnessClient,
                         StateType.LightnessActual,
-                        model.boundAppKeys.first(),
+                        meshNode.node.boundAppKeys.first(),
                         model.element.address,
                         false,
                     ).onFailure {
@@ -223,7 +223,7 @@ class DeviceListAdapterLogic(
                     GenericClient.getState(
                         ModelIdentifier.LightCTLClient,
                         StateType.CtlLightnessTemperature,
-                        model.boundAppKeys.first(),
+                        meshNode.node.boundAppKeys.first(),
                         model.element.address,
                         false,
                     ).onFailure {
@@ -296,7 +296,7 @@ class DeviceListAdapterLogic(
                 val genericLevelServer = meshNode.findSigModel(ModelIdentifier.GenericLevelServer)
                 genericLevelServer?.let { model ->
                     GenericClient.setLevel(
-                        model.boundAppKeys.first(),
+                        meshNode.node.boundAppKeys.first(),
                         model.element.address,
                         ControlConverters.getLevel(levelPercentage),
                         1,
@@ -313,7 +313,7 @@ class DeviceListAdapterLogic(
                     meshNode.findSigModel(ModelIdentifier.LightLightnessServer)
                 lightLightnessServer?.let { model ->
                     GenericClient.setLightnessActual(
-                        model.boundAppKeys.first(),
+                        meshNode.node.boundAppKeys.first(),
                         model.element.address,
                         ControlConverters.getLightness(levelPercentage),
                         1,
@@ -330,7 +330,7 @@ class DeviceListAdapterLogic(
                     val lightCTLServer = meshNode.findSigModel(ModelIdentifier.LightCTLServer)
                     lightCTLServer?.let { model ->
                         GenericClient.setCtl(
-                            model.boundAppKeys.first(),
+                            meshNode.node.boundAppKeys.first(),
                             model.element.address,
                             ControlConverters.getLightness(levelPercentage),
                             temperature,
