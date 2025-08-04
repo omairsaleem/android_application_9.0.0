@@ -36,21 +36,15 @@ import com.siliconlabs.bluetoothmesh.App.Fragments.ExportImport.ExportJsonObject
 import com.siliconlabs.bluetoothmesh.App.Fragments.ExportImport.ExportJsonObject.JsonNode
 import com.siliconlabs.bluetoothmesh.App.Fragments.ExportImport.ExportJsonObject.JsonPublish
 import com.siliconlabs.bluetoothmesh.App.Fragments.ExportImport.ExportJsonObject.JsonSceneRange
-import com.siliconlabs.bluetoothmesh.App.Utils.Logs
+import com.siliconlabs.bluetoothmesh.App.MeshApplication
 import com.siliconlabs.bluetoothmesh.App.Utils.logExportImport
 import java.util.Locale
-import kotlin.math.absoluteValue
-import kotlin.math.pow
-import kotlin.random.Random
 
 class JsonImporter(private val jsonMesh: JsonMesh) {
     private val appKeyImports = HashSet<AppKeyImport>()
     fun import() {
         val bluetoothMesh = BluetoothMesh
-        val customAddress = Random.nextInt((2.0.pow(15.0) - 1).toInt()).absoluteValue
-        //val customAddress = 6 //for s6 lite tablet
-        //val customAddress = 22 //for s22 ultra
-        Log.i(logExportImport, "set custom address to $customAddress")
+        val customAddress = MeshApplication.provisionerAddress
         val customIvIndex = 0
         val importer = createImporter()
 
@@ -62,17 +56,10 @@ class JsonImporter(private val jsonMesh: JsonMesh) {
         val network = bluetoothMesh.network
         bluetoothMesh.initializeNetwork(network, customAddress, customIvIndex)
 
-        val sqN1 = Logs.getSequenceNumber() + 500
-
-        //val sqN1 = 16777215 //max value
-        //val sqN1 = 8061492 + 500
-        Log.i(logExportImport, "about to set sequence number to ${sqN1} after importing json data")
-        val outcome = SequenceNumber.setValue(sqN1)
-        Log.i(logExportImport, "setting sequence number to ${sqN1} -> ${outcome}")
-
-
         val currentSequenceNumber = SequenceNumber.getValue()
-        Log.i(logExportImport, "current sequence number in sdk = $currentSequenceNumber")
+
+        Log.i(logExportImport, "set custom address in JSON import function to $customAddress")
+        Log.i(logExportImport, "sequence number in sdk after json import = $currentSequenceNumber")
     }
 
     private fun createImporter(): Importer {
